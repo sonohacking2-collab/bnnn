@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikTok-style Landing Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="feed" id="feed">
+  <!-- JS দ্বারা 10 Post auto generate হবে -->
+</div>
+
+<script>
+  // 🔹 10 Post এর জন্য Image link (আপনি চাইলে এখানে নিজে change করতে পারবেন)
+  const images = [
+    'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg',
+    'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg',
+    'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg',
+    'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg',
+    'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg',
+    'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg',
+    'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg',
+    'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg',
+    'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg',
+    'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg'
+  ];
+
+  // 🔹 Random profile names
+  const names = ['Alexza', 'MimQueen', 'RiyaMoon', 'JannatX', 'SabrinaLux', 'LiaaStar', 'NinaJoy', 'EmmaLux', 'MiaSky', 'SophiaX'];
+
+  const feed = document.getElementById('feed');
+
+  // 🔹 Random Like / Comment / Share / Save numbers
+  function randomNumber(min,max){
+    return Math.floor(Math.random()*(max-min+1)+min);
+  }
+
+  // 🔹 Generate Posts
+  images.forEach((img, i)=>{
+    const post = document.createElement('div');
+    post.className='post';
+    post.style.backgroundImage=`url('${img}')`;
+
+    // click → direct Adsterra link
+    post.addEventListener('click', ()=>{
+      window.location.href = 'YOUR_ADSTERRA_DIRECT_LINK'; // 🔴 এখানে direct link বসাবেন
+    });
+
+    // inner HTML
+    post.innerHTML=`
+      <!-- Play Button -->
+      <div class="play-btn"><div class="triangle"></div></div>
+
+      <!-- Profile + Follow -->
+      <div class="profile">
+        <img src="${img}" alt="Profile">
+        <div class="user">
+          <span class="username">${names[i]}</span>
+          <span class="fb-verify"></span>
+        </div>
+        <div class="follow">Follow</div>
+      </div>
+
+      <!-- Comment box -->
+      <div class="comment-box" contenteditable="true" data-placeholder="Add a comment…"></div>
+
+      <!-- Right side icons -->
+      <div class="actions">
+        <div class="icon">❤<span>${randomNumber(10,100)}k</span></div>
+        <div class="icon">💬<span>${randomNumber(1,10)}k</span></div>
+        <div class="icon">⤴<span>${randomNumber(1,5)}k</span></div>
+        <div class="icon">💾<span>${randomNumber(1,5)}k</span></div>
+      </div>
+    `;
+
+    feed.appendChild(post);
+  });
+</script>
+
+</body>
+</html>
